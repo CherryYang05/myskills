@@ -64,7 +64,8 @@ Keep two rules in mind:
    (`{id: {value, text, how}}`). With no data, register the numbers as published and say so in `how` ("Table 2, column 3, p. 14").
    Take figures out of the PDF with `python3 $LIB/engine/extract.py <project> paper.pdf --find <page>` then `--page --bbox --name --label`.
    Never retype a figure, never generate an image.
-2. **Storyboard.** Write `deck.json` following the confirmed structure (defaulting to the 7-part structure above with detailed Core Findings and any user-specified per-section instructions): for each slide an assertion title (a full sentence, at most two lines), the one piece of evidence,
+   Register a 95% interval for every mean, share and effect the talk shows, and fix one unit for standardized effects (`PRESENTER.md` §3).
+2. **Storyboard.** Write `deck.json` following the confirmed structure (defaulting to the 7-part structure above with detailed Core Findings and any user-specified per-section instructions): for each slide an assertion title (a full sentence, at most two lines) — if the user wants a short label title on a slide (e.g. "Motivation"), keep it and set `"label_title": true` on that slide; lint then skips the sentence check there only, the one piece of evidence,
    the notes, and the click order. If the user asked to approve it, send the titles as a list and wait.
 3. **Choose the style.** Build in the style the user chose. Only if the user still wants to compare options on their own slides (or no style was chosen in an unattended run), build two or three slides in all styles (`build.py <project> --open gallery`)
    and send `out/deck.html`: it opens as a gallery of every style, and recommend one with a reason from `styles/README.md`.
@@ -73,14 +74,21 @@ Keep two rules in mind:
    Do not edit `engine/` or a style's CSS to make a failure go away.
 6. **Look.** `python3 $LIB/engine/render.py <project> <slug>` and read `out/sheets/<slug>.png` and `out/steps/<slug>.png` yourself.
    One fix round for what you see: empty halves, a figure too small to read, a click that reveals nothing worth a click.
+   Then give only the screenshots to a second agent and ask it to list faults. Fix what it finds.
 7. **Deliver.** `out/deck.html` and `out/<slug>.pdf` (one page per click). Tell the user, in their language and in three lines:
    which style you used; which claims you softened because the evidence did not carry them; and that the HTML file edits itself
-   (press E while presenting): text, click order, chart labels, figure crop and zoom, colours, slide order, speaker notes.
+   (press E while presenting): text, text size, click order, chart labels, figure crop and zoom, colours, slide order, speaker notes.
    If they need PowerPoint: `python3 $LIB/engine/export_pptx.py <project> --style <slug>`, then send the `.pptx` with `out/fonts/`.
+   If a PPTX validator is installed (for example `validate.py` of the Anthropic `pptx` skill), run it on the file first.
 
 ## After delivery
 
+For project edits, run `python3 $LIB/engine/serve.py <project>`. The editor autosaves to `deck.json` and keeps backups in `<project>/.history/`.
+
 - The user sends back an edited `deck.json` (exported from the editor): put it in the project, lint, rebuild. Never overwrite it with your earlier version.
+  Keep a copy of the current file first, then compare the two. Change only what the user changed or marked.
+- A line that starts with `改：` or `Edit:` in a slide's `say` is a change request for that slide. Do it, then remove the line.
+- "Is this number right?": trace its fact id to `analysis.py`. Answer three things: what is compared with what, the sample, the unit.
   Images they uploaded travel inside it under `uploads`; `build.py` unpacks them into `assets/uploads/` and rewrites the paths.
 - Tell users that in the editor they click any text, label, logo, image or chart to get its own toolbar, the way Google Slides works.
 - "Change X on slide N": edit `deck.json`, not the HTML. Rebuild and lint.
@@ -91,7 +99,7 @@ Keep two rules in mind:
 
 See `examples/resume/deck.json` for every layout in use. Top level: `{"meta": {...}, "slides": [...]}`. Layouts: `title`, `flow` (numbered steps), `fig` (chart + notes),
 `models` (coefficient plot + table), `paperfig` (a figure from the paper), `close` (numbered conclusions + references).
-Chart kinds: `bars`, `lines`, `coef`. Text markup: `{fact_id}`, `[a|term]` / `[b|term]` (ties a word to a data series), `[c|citation]`.
+Chart kinds: `bars`, `hbars` (horizontal bars from zero, optional `ref` line), `lines`, `coef`. Text markup: `{fact_id}`, `[a|term]` / `[b|term]` (ties a word to a data series), `[c|citation]`.
 
 - **Numbers** appear only as `{fact_id}`. The build fails on an unregistered id.
 - **Step-by-step reveal**: add `"at": n` to a bar, a series, a coefficient row, a table row, a note or a step. Bars also take
@@ -101,8 +109,19 @@ Chart kinds: `bars`, `lines`, `coef`. Text markup: `{fact_id}`, `[a|term]` / `[b
 - **Paper figures**: `"figure": {"src", "source", "text_px", "crop": [x, y, w, h], "cover": [[x, y, w, h]], "focus": {"box": [x, y, w, h], "at": 1}}`.
   Boxes are fractions; `crop` of the image, `cover` and `focus` of the cropped view. `text_px` comes from `extract.py`.
   Say in the caption what was left out. If lint reports `figure-legible`, crop or zoom further, or redraw from registered data and say "redrawn from Table X".
+- **Chart options**: a series, bar or coefficient row takes `"s"`: `a` / `b` (the two data series), `e` (third colour), `m` (muted).
+  `lines` with `"end_labels": true` labels each line at its right end and spreads the labels apart; `"ymin"` starts its axis above zero (never for bars).
+  `coef` takes `"xmin"`/`"xmax"` for an asymmetric axis; `"se"` is optional. `table` row labels accept text markup; `"lab_w"` sets the label column width.
+- **Wide paper figure**: `"wide": true` on a `paperfig` slide puts the figure across all 12 columns and the notes under it.
+  Styles with a fixed layout (`feature`) ignore it. Keep the notes short; lint reports an overlap with the footer.
+- **No anchor**: a `flow` or `close` slide without `meta.anchor` (or with `"full": true`) uses the full width.
+- **Chinese text**: each slide gets `lang="zh"` when it contains Chinese characters (looser leading, no italics). Lint counts Chinese by characters, so the title and block minimums work for Chinese.
+- **Figure layers**: `"figure": {"src", ..., "layers": [{"src", "at"}]}` stacks images of the same size on the figure. Each layer appears on its click and follows `focus`.
+  Use it for one comparison figure in steps: reference group, then the other groups, then a highlight layer. Draw all layers with the same plotting code at the same size,
+  so that they align to the pixel. Method: `PRESENTER.md` §7.
 - **Footer**: `meta.short` (short title), `meta.author` and `meta.email` appear on every content slide. Ask for them; never invent an email.
 - **Text formatting**: `[s|bold]`, `[e|extra accent]`, `[m|muted]` besides `[a|..]` and `[b|..]`. Use them sparingly; the editor applies the same markup.
+- **Text size**: any editable text field (such as `title`, `sub`, `by`, `caption`, `refs`, `note`, `notes[]`, `steps[]`, `points[]`) accepts object form `{"t": "...", "at": n, "size": k}` where `k` is an integer from `-4` to `+3` (each step multiplies the style's own font size for that element by `0.92` down or `1.08` up; omit `size` when `0`). Lint's minimum-size (`28px`) and overflow rules still apply.
 - **Arrangement**: `"lay": {"side": "l"|"r", "split": 5–9, "valign": "start"|"center"|"end"}` on `fig`, `paperfig`, `flow`, `close` slides. Omit it to keep the style's layout.
 - **Optional**: `"say"` on a slide is its speaker note (N while presenting; `render.py --handout` prints slides with notes). `meta.cite` is the full citation, `meta.link` a URL that becomes a QR code on the closing slide, `meta.style` the default style.
 - **Anchor**: `META["anchor"] = {"kind": "image", "src": "assets/..."}` for one image from the paper that recurs on the title, method and closing slides. Omit it if the paper has none.
@@ -112,7 +131,8 @@ Chart kinds: `bars`, `lines`, `coef`. Text markup: `{fact_id}`, `[a|term]` / `[b
 - No text above the title, no number set larger than its sentence, no cards, icon rows or decorative labels. The deck file has no field for them; do not add one.
 - No second typeface, no text under 14pt (28px), no slide whose title is a topic rather than a claim.
 - No altered paper figure: crop, cover and zoom only. No AI-generated or stock images.
-- No claim in a title that the evidence on the slide does not support.
+- No claim in a title that the evidence on the slide does not support. The claim must hold for every group in the figure, not only the highlighted one.
+- No mean, share or effect without its 95% interval. No speech that names an effect while the figure shows means.
 
 ## Requests that change the plan
 
