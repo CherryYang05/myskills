@@ -17,7 +17,7 @@ function staticMode(mode) {
       const p = document.createElement('p'); p.className = 'hsay'; p.textContent = s.dataset.say || ''; pg.appendChild(p); }); return; }
   pageRule('@page{size:1920px 1080px;margin:0}');
   S.forEach(s => { const n = +s.dataset.steps;
-    if (mode === 'expand') for (let k = 0; k < n; k++) { const c = s.cloneNode(true); applyStep(c, k); s.before(c); }
+    if (mode === 'expand') for (let k = 0; k < n; k++) { const c = s.cloneNode(true); s.before(c); applyStep(c, k); }
     applyStep(s, n); });
 }
 function present(i = ST.i, at = 0) {
@@ -41,7 +41,7 @@ function gallery() {
   ORDER.forEach(s => { const st = {...LX.STY[s]}; st.slots = {...SLOTS, ...(st.slots || {})}; sl[s] = LX.D.slides.map((x, i) => slide(x, i, n, st)); });
   const tok = Object.entries(LX.D.meta.tokens || {}).map(([k, v]) => `${k}:${v}`).join(';');
   const frame = (s, i) => `<button class="frame s-${s}" style="${esc(tok)}" data-s="${s}" data-i="${i}" aria-label="${esc(LX.STY[s].cn)} ${i + 1}">${sl[s][i]}</button>`;
-  ui.innerHTML = `<div class="g-wrap"><h1>${esc(LX.D.meta.short || 'academic_niceslides')}</h1>
+  ui.innerHTML = `<div class="g-wrap"><h1>${esc(txt(LX.D.meta.short) || 'academic_niceslides')}</h1>
 <p class="g-intro">同一份内容，${ORDER.length} 种风格。点任意一页开始放映：点击或按右方向键逐步呈现，D 显示本页每个数字的来历，S 换风格，N 显示讲稿，E 进入编辑，G 回到这里。</p>
 <nav class="g-nav"><a href="#" data-v="compare">同页对比</a>${ORDER.map(s => `<a href="#" data-v="${s}">${esc(LX.STY[s].cn)}</a>`).join('')}<a href="#" data-v="edit" class="g-edit">编辑这份幻灯片</a></nav>
 <div class="g-pick">${LX.D.slides.map((x, i) => `<button data-p="${i}">${i + 1} · ${esc(name(i))}</button>`).join('')}</div><p class="g-lede"></p><div class="g-sheet"></div></div>` +
@@ -54,7 +54,7 @@ function gallery() {
     $('.g-lede').innerHTML = view === 'compare' ? '' : `<b>${esc(LX.STY[view].cn)} · ${esc(LX.STY[view].en)}</b>　${esc(LX.STY[view].line)}`;
     $('.g-sheet').innerHTML = view === 'compare' ? ORDER.map(s => `<figure>${frame(s, page)}<figcaption>${esc(LX.STY[s].cn)}</figcaption></figure>`).join('') : LX.D.slides.map((_, i) => `<figure>${frame(view, i)}</figure>`).join('');
     $$('.g-sheet .frame').forEach(f => { applyStep($('.slide', f), 99); ro.observe(f); fit(f); f.onclick = e => { e.stopPropagation(); ST.style = f.dataset.s; ST.from = 'gallery'; present(+f.dataset.i, 0); }; }); }
-  $$('.g-nav a').forEach(a => a.onclick = e => { e.preventDefault(); if (a.dataset.v === 'edit') { ST.from = 'gallery'; return edit(); } view = a.dataset.v; draw(); });
+  $$('.g-nav a').forEach(a => a.onclick = e => { e.preventDefault(); if (a.dataset.v === 'edit') { if (LX.STY[view]) ST.style = view; ST.from = 'gallery'; return edit(); } view = a.dataset.v; draw(); });
   $$('.g-pick button').forEach(b => b.onclick = () => { page = +b.dataset.p; draw(); });
   draw();
 }
@@ -68,6 +68,6 @@ addEventListener('keydown', e => {
   else if (e.key === 'n') document.body.classList.toggle('notes');
   else if (e.key === 'd') { document.body.classList.toggle('sources'); showSlide(); }
   else if (e.key === 's') { ST.style = ORDER[(ORDER.indexOf(ST.style) + 1) % ORDER.length]; present(ST.i, ST.at); toast(LX.STY[ST.style].cn + ' · ' + LX.STY[ST.style].en); }
-  else if (e.key === 'e') edit();
+  else if (e.key === 'e' || (e.key === 'Escape' && ST.from === 'edit')) edit();
   else if (e.key === 'g' || (e.key === 'Escape' && ST.from === 'gallery')) gallery();
 });

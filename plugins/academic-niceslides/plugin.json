@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "academic-niceslides",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build academic talk slides from a paper without AI-slop. Use when the user wants slides, a deck or a talk for a paper, thesis, seminar, conference or defence, or asks to restyle or fix academic slides.",
   "author": {
     "name": "CherryYang05",

@@ -38,7 +38,8 @@ def add(rel):
 for l in D["meta"].get("logos", []): add(l.get("file")); add(l.get("dark"))
 if D["meta"].get("anchor", {}).get("src"): add(D["meta"]["anchor"]["src"])
 for s in D["slides"]:
-    if "figure" in s: add(s["figure"]["src"])
+    if "figure" in s:
+        add(s["figure"]["src"]); [add(ly["src"]) for ly in s["figure"].get("layers", [])]
 if D["meta"].get("link"):
     import segno
     IMG["__qr"] = {"uri": segno.make(D["meta"]["link"], error="m").svg_data_uri(scale=8, border=1, dark="#000", light="#fff"), "w": 0, "h": 0}
@@ -53,11 +54,14 @@ for d in dirs:
     css.append("".join(f'@font-face{{font-family:"{st["family"]}";font-weight:{f["weight"]};font-style:{f.get("style","normal")};'
                        f'src:url(data:font/woff2;base64,{base64.b64encode((d/"fonts"/f["file"]).read_bytes()).decode()}) format("woff2")}}' for f in st["fonts"]))
     css.append((d / "style.css").read_text())
+lang = "zh" if re.search(r"[\u3400-\u9fff]", json.dumps(D.get("slides", []), ensure_ascii=False)) else "en"   # CJK line rules in base.css key on :lang(zh)
 data = json.dumps({"deck": D, "facts": F, "styles": STY, "order": order, "images": IMG, "open": arg("--open", "present")}, ensure_ascii=False).replace("<", "\\u003c")
 js = "".join(f'<script data-keep>{(E / "js" / n).read_text()}</script>' for n in ("render.js", "lint.js", "app.js", "editor.js"))
+short_title = D["meta"].get("short", "Deck")
+if isinstance(short_title, dict): short_title = short_title.get("t", "Deck")
 (P / "out").mkdir(exist_ok=True)
 (P / "out/deck.html").write_text(
-    f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{D["meta"].get("short","Deck")}</title>'
+    f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{short_title}</title>'
     f'<style>{(E / "app.css").read_text()}{(E / "base.css").read_text()}</style><style>{"".join(css)}</style></head><body>'
     f'<script id="lectern-data" type="application/json">{data}</script><div id="stage"></div><div id="ui"></div>{js}</body></html>')
 print(f"built out/deck.html · {len(order)} styles · {len(D['slides'])} slides · {(P/'out/deck.html').stat().st_size//1024} KB")

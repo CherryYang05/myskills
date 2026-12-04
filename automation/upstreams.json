@@ -33,7 +33,7 @@
     "repo": "shadcn-ui/ui",
     "path": "skills/shadcn",
     "ref": "main",
-    "sha": "42f3bb63b46a69e52a24bd005cdc9ec15ba7a7b9"
+    "sha": "f171c8ffcd10316e1133fc176d5c67cbe862c03c"
   },
   "mermaid-diagrams": {
     "repo": "softaworks/agent-toolkit",
@@ -51,7 +51,7 @@
     "repo": "pbakaus/impeccable",
     "path": ".agents/skills/impeccable",
     "ref": "main",
-    "sha": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+    "sha": "160d91b474822861cdc0613f3d5d65738c2d97ac",
     "preserve": [
       "LICENSE",
       "NOTICE.md"
@@ -139,13 +139,13 @@
     "repo": "kingofwinter1994/academic_niceslides",
     "path": "",
     "ref": "main",
-    "sha": "b77c608a993e65ee44120a6eceeb708a2d8d39ed"
+    "sha": "0e999d9ce57cf147bd1537b9af92eaf54a46dc74"
   },
   "ask-matt": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/ask-matt",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "diagnosing-bugs": {
@@ -173,14 +173,14 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/improve-codebase-architecture",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "setup-matt-pocock-skills": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/setup-matt-pocock-skills",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "tdd": {
@@ -201,35 +201,35 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/to-tickets",
     "ref": "main",
-    "sha": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "wayfinder": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/wayfinder",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "implement": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/implement",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "implement-spec": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/implement-spec",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "prototype": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/prototype",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "research": {
@@ -243,7 +243,7 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/domain-modeling",
     "ref": "main",
-    "sha": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "codebase-design": {
@@ -257,7 +257,7 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/code-review",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "pr": {
@@ -274,14 +274,14 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/retro",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "wizard": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/wizard",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "grill-me": {
@@ -295,7 +295,7 @@
     "repo": "mattpocock/skills",
     "path": "skills/productivity/grilling",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
     "root_license": "LICENSE"
   },
   "handoff": {
@@ -337,6 +337,6 @@
     "repo": "tt-a1i/archify",
     "path": "archify",
     "ref": "main",
-    "sha": "d6b0f71f25a3337ed2fcd09c973cacf67be7baba"
+    "sha": "3dccf81688933b5a019b2487c806ccf2c54e840b"
   }
 }
