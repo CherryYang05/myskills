@@ -3,7 +3,7 @@
     "repo": "Imbad0202/academic-research-skills",
     "path": "deep-research",
     "ref": "main",
-    "sha": "62f5c2a0e66d2f38324d9dbc7313f0d006637fec"
+    "sha": "8eb86695f62632743b369bca8857c5b69bf86ace"
   },
   "humanizer": {
     "repo": "blader/humanizer",
@@ -33,7 +33,7 @@
     "repo": "shadcn-ui/ui",
     "path": "skills/shadcn",
     "ref": "main",
-    "sha": "f171c8ffcd10316e1133fc176d5c67cbe862c03c"
+    "sha": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5"
   },
   "mermaid-diagrams": {
     "repo": "softaworks/agent-toolkit",
@@ -51,7 +51,7 @@
     "repo": "pbakaus/impeccable",
     "path": ".agents/skills/impeccable",
     "ref": "main",
-    "sha": "160d91b474822861cdc0613f3d5d65738c2d97ac",
+    "sha": "b1f13fb119aae2a19c84545bc2f57d71c6cd2a20",
     "preserve": [
       "LICENSE",
       "NOTICE.md"
@@ -145,7 +145,7 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/ask-matt",
     "ref": "main",
-    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
     "root_license": "LICENSE"
   },
   "diagnosing-bugs": {
@@ -180,14 +180,14 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/setup-matt-pocock-skills",
     "ref": "main",
-    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
     "root_license": "LICENSE"
   },
   "tdd": {
     "repo": "mattpocock/skills",
     "path": "skills/engineering/tdd",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
     "root_license": "LICENSE"
   },
   "to-spec": {
@@ -222,7 +222,7 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/implement-spec",
     "ref": "main",
-    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
     "root_license": "LICENSE"
   },
   "prototype": {
@@ -295,21 +295,21 @@
     "repo": "mattpocock/skills",
     "path": "skills/productivity/grilling",
     "ref": "main",
-    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
     "root_license": "LICENSE"
   },
   "handoff": {
     "repo": "mattpocock/skills",
     "path": "skills/productivity/handoff",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
     "root_license": "LICENSE"
   },
   "teach": {
     "repo": "mattpocock/skills",
     "path": "skills/productivity/teach",
     "ref": "main",
-    "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "sha": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
     "root_license": "LICENSE"
   },
   "to-questionnaire": {
@@ -337,6 +337,6 @@
     "repo": "tt-a1i/archify",
     "path": "archify",
     "ref": "main",
-    "sha": "3dccf81688933b5a019b2487c806ccf2c54e840b"
+    "sha": "e49d268e89f10970039b2e14975a2da39720fa73"
   }
 }
