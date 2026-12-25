@@ -3,7 +3,7 @@
     "repo": "Imbad0202/academic-research-skills",
     "path": "deep-research",
     "ref": "main",
-    "sha": "fc0e7f761c4944cff60f0758146fa0380fbe46f8"
+    "sha": "ad71031f8f5095a07526de73c65ce26b6b468c2b"
   },
   "humanizer": {
     "repo": "blader/humanizer",
@@ -51,7 +51,7 @@
     "repo": "pbakaus/impeccable",
     "path": ".agents/skills/impeccable",
     "ref": "main",
-    "sha": "e27f603ee6259fd7a7bc1429b9006a1bb3f16bca",
+    "sha": "baf94cc174f06237455ae511b7c0fff5ee38390f",
     "preserve": [
       "LICENSE",
       "NOTICE.md"
@@ -180,7 +180,7 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/setup-matt-pocock-skills",
     "ref": "main",
-    "sha": "349eb107553f051004ac8fb48323ba4e0e804193",
+    "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
     "root_license": "LICENSE"
   },
   "tdd": {
@@ -243,7 +243,7 @@
     "repo": "mattpocock/skills",
     "path": "skills/engineering/domain-modeling",
     "ref": "main",
-    "sha": "72188b29f453b07d5759c56e303e1542cb1cea92",
+    "sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
     "root_license": "LICENSE"
   },
   "codebase-design": {
@@ -337,6 +337,6 @@
     "repo": "tt-a1i/archify",
     "path": "archify",
     "ref": "main",
-    "sha": "e49d268e89f10970039b2e14975a2da39720fa73"
+    "sha": "f12ba73ab145b6461fd81f23adfa4c603d2d16f8"
   }
 }
